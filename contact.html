@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Vendere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-[#fafaf7] text-black">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 bg-[#fafaf7]/90 backdrop-blur-lg z-50 border-b">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="flex justify-between items-center py-6">
+                <h1 class="text-3xl font-bold cursor-pointer" onclick="location.href='index.html'">Vendere</h1>
+                <nav class="hidden lg:flex gap-10 text-sm">
+                    <a href="index.html" class="hover:text-neutral-500 transition-colors">Home</a>
+                    <a href="browse.html" class="hover:text-neutral-500 transition-colors">Browse</a>
+                    <a href="browse.html#categories" class="hover:text-neutral-500 transition-colors">Categories</a>
+                    <a href="news.html" class="hover:text-neutral-500 transition-colors">News</a>
+                    <a href="trade.html" class="hover:text-neutral-500 transition-colors">Trade</a>
+                    <a href="contact.html" class="font-medium">Contact</a>
+                </nav>
+                <div class="flex gap-3" id="auth-container">
+                    <button class="px-5 py-2 border rounded-full" onclick="location.href='login.html'">Login</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-24">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="grid lg:grid-cols-2 gap-20">
+                <div>
+                    <h1 class="text-8xl font-medium tracking-tight leading-none">Get in<br>Touch.</h1>
+                    <p class="mt-12 text-2xl text-neutral-500 max-w-md">Our team of verified student moderators is here
+                        to help you with any marketplace issues.</p>
+
+                    <div class="mt-20 space-y-10">
+                        <div>
+                            <p class="text-sm font-semibold uppercase tracking-widest text-neutral-400 mb-2">Email
+                                Support</p>
+                            <p class="text-3xl font-medium">support@vendere.edu</p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold uppercase tracking-widest text-neutral-400 mb-2">Location
+                            </p>
+                            <p class="text-3xl font-medium">Main Block, Christ University Campus</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border rounded-[48px] p-12">
+                    <form class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-3">
+                                <label class="text-sm font-medium text-neutral-400">Full Name</label>
+                                <input type="text"
+                                    class="w-full bg-neutral-50 border p-4 rounded-2xl focus:outline-none">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="text-sm font-medium text-neutral-400">College ID</label>
+                                <input type="text"
+                                    class="w-full bg-neutral-50 border p-4 rounded-2xl focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-sm font-medium text-neutral-400">Message</label>
+                            <textarea rows="6"
+                                class="w-full bg-neutral-50 border p-4 rounded-2xl focus:outline-none"></textarea>
+                        </div>
+                        <button
+                            class="w-full py-5 bg-black text-white rounded-full font-bold text-lg hover:scale-[1.02] transition-transform">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-neutral-800 bg-black text-white">
+        <div class="max-w-[1400px] mx-auto px-8 py-20">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl lg:text-5xl font-medium tracking-tight">Vendere</h2>
+                <p class="text-neutral-400 text-lg mt-6 leading-relaxed">
+                    A student-first marketplace platform designed to simplify buying, selling and trading within college
+                    communities.
+                </p>
+                <div class="mt-12 space-y-2">
+                    <p class="text-neutral-400 text-sm">Developed as an academic project.</p>
+                    <p class="text-neutral-400 text-sm">Built and maintained by students of Christ University.</p>
+                    <p class="text-neutral-400 text-sm">© 2026 Vendere. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/api-hub.js"></script>
+</body>
+
+</html>

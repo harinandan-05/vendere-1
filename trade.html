@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade & Swaps - Vendere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+        .swap-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .swap-card:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 bg-black/90 backdrop-blur-lg z-50 border-b border-neutral-800">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="flex justify-between items-center py-6">
+                <h1 class="text-3xl font-bold cursor-pointer" onclick="location.href='index.html'">Vendere</h1>
+                <nav class="hidden lg:flex gap-10 text-sm">
+                    <a href="index.html" class="text-neutral-400 hover:text-white transition-colors">Home</a>
+                    <a href="browse.html" class="text-neutral-400 hover:text-white transition-colors">Browse</a>
+                    <a href="browse.html#categories"
+                        class="text-neutral-400 hover:text-white transition-colors">Categories</a>
+                    <a href="news.html" class="text-neutral-400 hover:text-white transition-colors">News</a>
+                    <a href="trade.html" class="font-medium">Trade</a>
+                    <a href="contact.html" class="text-neutral-400 hover:text-white transition-colors">Contact</a>
+                </nav>
+                <div class="flex gap-3" id="auth-container">
+                    <button
+                        class="px-5 py-2 border border-neutral-700 rounded-full hover:bg-neutral-900 transition-colors"
+                        onclick="location.href='login.html'">Login</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-24">
+        <div class="max-w-[1400px] mx-auto px-8">
+            <div class="max-w-4xl mb-20">
+                <p class="text-sm text-neutral-500 mb-4 uppercase tracking-widest">Trade Ecosystem</p>
+                <h1 class="text-7xl font-medium tracking-tight leading-tight">Swap items instead of<br>spending money.
+                </h1>
+                <p class="mt-8 text-xl text-neutral-400">The Trade Hub allows students to exchange goods for other
+                    goods, or services, creating a circular economy within the campus.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- SWAP REQUEST -->
+                <div
+                    class="swap-card bg-[#111111] border border-neutral-800 rounded-[48px] p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-10">
+                            <span
+                                class="bg-blue-500/10 text-blue-500 px-4 py-1 rounded-full text-xs font-semibold">ELECTRONICS</span>
+                            <span class="text-neutral-500 text-sm">Posted 2h ago</span>
+                        </div>
+                        <h2 class="text-3xl font-medium">Kindle Paperwhite (11th Gen)</h2>
+                        <p class="text-neutral-400 mt-4 text-lg">Looking to swap for a Nintendo Switch controller or a
+                            high-quality desk lamp.</p>
+                    </div>
+                    <div class="mt-12 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800"></div>
+                            <div>
+                                <p class="font-medium">Rahul S.</p>
+                                <p class="text-xs text-neutral-500">4th Sem, CSE</p>
+                            </div>
+                        </div>
+                        <button class="px-8 py-3 bg-white text-black rounded-full font-medium">Make Offer</button>
+                    </div>
+                </div>
+
+                <!-- SWAP REQUEST -->
+                <div
+                    class="swap-card bg-[#111111] border border-neutral-800 rounded-[48px] p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-10">
+                            <span
+                                class="bg-green-500/10 text-green-500 px-4 py-1 rounded-full text-xs font-semibold">VEHICLES</span>
+                            <span class="text-neutral-500 text-sm">Posted 5h ago</span>
+                        </div>
+                        <h2 class="text-3xl font-medium">Mountain Bike Gear</h2>
+                        <p class="text-neutral-400 mt-4 text-lg">Trading my spare helmet and pump for current semester
+                            Data Science textbooks.</p>
+                    </div>
+                    <div class="mt-12 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800"></div>
+                            <div>
+                                <p class="font-medium">Ananya M.</p>
+                                <p class="text-xs text-neutral-500">2nd Sem, BBA</p>
+                            </div>
+                        </div>
+                        <button class="px-8 py-3 bg-white text-black rounded-full font-medium">Make Offer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-neutral-800 bg-black text-white">
+        <div class="max-w-[1400px] mx-auto px-8 py-20">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl lg:text-5xl font-medium tracking-tight">Vendere</h2>
+                <p class="text-neutral-400 text-lg mt-6 leading-relaxed">
+                    A student-first marketplace platform designed to simplify buying, selling and trading within college
+                    communities.
+                </p>
+                <div class="mt-12 space-y-2">
+                    <p class="text-neutral-400 text-sm">Developed as an academic project.</p>
+                    <p class="text-neutral-400 text-sm">Built and maintained by students of Christ University.</p>
+                    <p class="text-neutral-400 text-sm">© 2026 Vendere. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/api-hub.js"></script>
+</body>
+
+</html>

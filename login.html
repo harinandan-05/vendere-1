@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vendere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+        }
+
+        .login-success {
+            display: none;
+        }
+
+        .login-success.active {
+            display: flex;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-8">
+
+    <div class="max-w-[1200px] w-full grid lg:grid-cols-2 gap-20 items-center">
+
+        <div class="hidden lg:block">
+            <h1 class="text-3xl font-bold cursor-pointer mb-20" onclick="location.href='index.html'">Vendere</h1>
+            <p class="text-7xl font-medium tracking-tight leading-tight">Secure trading for the modern student.</p>
+            <p class="mt-8 text-xl text-neutral-400">Join the campus-only ecosystem for buying and selling everything
+                student-life requires.</p>
+        </div>
+
+        <div id="login-container" class="glass p-12 rounded-[48px] w-full max-w-[500px] mx-auto lg:ml-auto">
+            <div id="login-form-box">
+                <h2 class="text-3xl font-bold mb-2">Welcome Back</h2>
+                <p class="text-neutral-500 mb-10">Please enter your student credentials</p>
+
+                <form id="login-form" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-widest text-neutral-500">Student
+                            Email</label>
+                        <input type="email" required id="user-email" placeholder="name@college.edu"
+                            class="w-full bg-neutral-900/50 border border-neutral-800 p-4 rounded-2xl focus:outline-none focus:border-white transition-colors">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-widest text-neutral-500">Password</label>
+                        <input type="password" required placeholder="••••••••"
+                            class="w-full bg-neutral-900/50 border border-neutral-800 p-4 rounded-2xl focus:outline-none focus:border-white transition-colors">
+                    </div>
+
+                    <div class="flex items-center justify-between text-sm py-2">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="remember" class="accent-white">
+                            <label for="remember" class="text-neutral-400">Remember me</label>
+                        </div>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" id="login-btn"
+                        class="w-full py-5 bg-white text-black rounded-full font-bold text-lg hover:scale-[1.02] transition-transform">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="mt-8 text-center text-neutral-500">
+                    New to Campus? <a href="#" class="text-white font-medium">Join Now</a>
+                </p>
+            </div>
+
+            <!-- DUMMY LOGGED IN STATE -->
+            <div id="login-success" class="login-success flex-col items-center py-10 text-center">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-8">
+                    <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Welcome, Student!</h2>
+                <p id="welcome-msg" class="text-neutral-400 mb-10 text-lg">Your identity has been verified.</p>
+                <div class="w-full space-y-4">
+                    <button onclick="location.href='index.html'"
+                        class="w-full py-4 bg-white text-black rounded-full font-bold">Go to Home</button>
+                    <button onclick="location.reload()"
+                        class="w-full py-4 border border-neutral-800 text-neutral-400 rounded-full font-medium">Log
+                        out</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.getElementById('login-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const email = document.getElementById('user-email').value;
+                const btn = document.getElementById('login-btn');
+
+                // Show loading state
+                btn.innerText = 'Verifying...';
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+                setTimeout(() => {
+                    // Store for global persistence
+                    localStorage.setItem('vendere_user', email);
+
+                    // Logic: Hide form, show success
+                    document.getElementById('login-form-box').style.display = 'none';
+                    document.getElementById('login-success').classList.add('active');
+                    document.getElementById('welcome-msg').innerText = `Verified as ${email}`;
+                }, 1500);
+            });
+        </script>
+
+    </div>
+
+</body>
+
+</html>
