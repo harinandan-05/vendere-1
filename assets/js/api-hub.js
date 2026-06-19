@@ -115,23 +115,45 @@ async function fetchImages() {
     }
 }
 
-// --- USER AUTH LOGIC (DUMMY PERSISTENCE) ---
+// --- USER AUTH LOGIC (MOCK PERSISTENCE) ---
+
+// Pre-populate mock users if not existing
+if (!localStorage.getItem('vendere_users')) {
+    const defaultUsers = {
+        'student@christ.edu': 'password123',
+        'harinandan@christ.edu': 'hello123',
+        'test@college.edu': 'password'
+    };
+    localStorage.setItem('vendere_users', JSON.stringify(defaultUsers));
+}
 
 function checkLoginStatus() {
     const userEmail = localStorage.getItem('vendere_user');
     const authContainer = document.getElementById('auth-container');
 
-    if (userEmail && authContainer) {
-        const initial = userEmail.charAt(0).toUpperCase();
-        authContainer.innerHTML = `
-            <div class="flex items-center gap-4">
-                <p class="hidden md:block text-sm font-medium text-neutral-500">${userEmail}</p>
-                <div class="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center font-bold border-2 border-neutral-200 cursor-pointer hover:scale-105 transition-transform" 
-                     id="user-dp" onclick="handleLogout()">
-                    ${initial}
+    if (authContainer) {
+        if (userEmail) {
+            const initial = userEmail.charAt(0).toUpperCase();
+            authContainer.innerHTML = `
+                <div class="flex items-center gap-4">
+                    <p class="hidden md:block text-sm font-medium text-neutral-500">${userEmail}</p>
+                    <div class="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center font-bold border-2 border-neutral-200 cursor-pointer hover:scale-105 transition-transform" 
+                         title="Click to logout" id="user-dp" onclick="handleLogout()">
+                        ${initial}
+                    </div>
+                    <button class="px-5 py-2 bg-black text-white rounded-full text-sm font-medium" onclick="location.href='sell.html'">
+                        Sell Item
+                    </button>
                 </div>
-            </div>
-        `;
+            `;
+        } else {
+            // Remove the Sell Item button when logged out, showing only Login
+            authContainer.innerHTML = `
+                <button class="px-5 py-2 border rounded-full text-sm font-medium" onclick="location.href='login.html'">
+                    Login
+                </button>
+            `;
+        }
     }
 }
 

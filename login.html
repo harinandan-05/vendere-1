@@ -65,7 +65,7 @@
                     </div>
                     <div class="space-y-2">
                         <label class="text-xs font-semibold uppercase tracking-widest text-neutral-500">Password</label>
-                        <input type="password" required placeholder="••••••••"
+                        <input type="password" id="user-password" required placeholder="••••••••"
                             class="w-full bg-neutral-900/50 border border-neutral-800 p-4 rounded-2xl focus:outline-none focus:border-white transition-colors">
                     </div>
 
@@ -83,8 +83,8 @@
                     </button>
                 </form>
 
-                <p class="mt-8 text-center text-neutral-500">
-                    New to Campus? <a href="#" class="text-white font-medium">Join Now</a>
+                <p class="mt-8 text-center text-neutral-500" id="signup-toggle-wrapper">
+                    New to Campus? <a href="#" id="toggle-auth-mode" class="text-white font-medium">Join Now</a>
                 </p>
             </div>
 
@@ -98,7 +98,7 @@
                 <h2 class="text-3xl font-bold mb-4">Welcome, Student!</h2>
                 <p id="welcome-msg" class="text-neutral-400 mb-10 text-lg">Your identity has been verified.</p>
                 <div class="w-full space-y-4">
-                    <button onclick="location.href='index.html'"
+                    <button id="success-action-btn"
                         class="w-full py-4 bg-white text-black rounded-full font-bold">Go to Home</button>
                     <button onclick="location.reload()"
                         class="w-full py-4 border border-neutral-800 text-neutral-400 rounded-full font-medium">Log
@@ -108,24 +108,119 @@
         </div>
 
         <script>
-            document.getElementById('login-form').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const email = document.getElementById('user-email').value;
-                const btn = document.getElementById('login-btn');
+            document.addEventListener('DOMContentLoaded', () => {
+                // Pre-populate mock users if they don't exist
+                if (!localStorage.getItem('vendere_users')) {
+                    const defaultUsers = {
+                        'student@christ.edu': 'password123',
+                        'harinandan@christ.edu': 'hello123',
+                        'test@college.edu': 'password'
+                    };
+                    localStorage.setItem('vendere_users', JSON.stringify(defaultUsers));
+                }
 
-                // Show loading state
-                btn.innerText = 'Verifying...';
-                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                // Redirect URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirectPage = urlParams.get('redirect') || 'index.html';
 
-                setTimeout(() => {
-                    // Store for global persistence
-                    localStorage.setItem('vendere_user', email);
+                // Setup variables for toggling Login / Register
+                let isLoginMode = true;
+                const formTitle = document.querySelector('#login-form-box h2');
+                const formSubtitle = document.querySelector('#login-form-box p');
+                const submitBtn = document.getElementById('login-btn');
+                const toggleText = document.getElementById('signup-toggle-wrapper');
 
-                    // Logic: Hide form, show success
-                    document.getElementById('login-form-box').style.display = 'none';
-                    document.getElementById('login-success').classList.add('active');
-                    document.getElementById('welcome-msg').innerText = `Verified as ${email}`;
-                }, 1500);
+                function bindToggleEvent() {
+                    const toggleBtn = document.getElementById('toggle-auth-mode');
+                    if (toggleBtn) {
+                        toggleBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            isLoginMode = !isLoginMode;
+                            if (isLoginMode) {
+                                formTitle.textContent = 'Welcome Back';
+                                formSubtitle.textContent = 'Please enter your student credentials';
+                                submitBtn.textContent = 'Sign In';
+                                toggleText.innerHTML = 'New to Campus? <a href="#" id="toggle-auth-mode" class="text-white font-medium">Join Now</a>';
+                            } else {
+                                formTitle.textContent = 'Join Vendere';
+                                formSubtitle.textContent = 'Create your secure student account';
+                                submitBtn.textContent = 'Register & Sign In';
+                                toggleText.innerHTML = 'Already have an account? <a href="#" id="toggle-auth-mode" class="text-white font-medium">Sign In</a>';
+                            }
+                            bindToggleEvent();
+                        });
+                    }
+                }
+                bindToggleEvent();
+
+                // Form submit handler
+                document.getElementById('login-form').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const email = document.getElementById('user-email').value.trim();
+                    const password = document.getElementById('user-password').value;
+                    const btn = document.getElementById('login-btn');
+
+                    // Check for college domain validation (.edu or @christ.edu)
+                    if (!email.endsWith('.edu') && !email.includes('@christ.edu')) {
+                        alert('Please enter a valid student email ending in .edu or @christ.edu');
+                        return;
+                    }
+
+                    // Retrieve users dictionary
+                    let users = {};
+                    const savedUsers = localStorage.getItem('vendere_users');
+                    if (savedUsers) {
+                        try {
+                            users = JSON.parse(savedUsers);
+                        } catch (err) {
+                            users = {};
+                        }
+                    }
+
+                    if (isLoginMode) {
+                        // Sign-In Check
+                        if (users[email] && users[email] === password) {
+                            loginSuccess(email);
+                        } else {
+                            alert('Invalid student email or password.\nUse: student@christ.edu\nPass: password123');
+                        }
+                    } else {
+                        // Registration Check
+                        if (users[email]) {
+                            alert('An account with this student email already exists. Please Sign In.');
+                        } else {
+                            users[email] = password;
+                            localStorage.setItem('vendere_users', JSON.stringify(users));
+                            loginSuccess(email);
+                        }
+                    }
+                });
+
+                function loginSuccess(email) {
+                    const btn = document.getElementById('login-btn');
+                    btn.innerText = 'Verifying...';
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+                    setTimeout(() => {
+                        // Log user in
+                        localStorage.setItem('vendere_user', email);
+
+                        // Dynamic redirect setup
+                        const successActionBtn = document.getElementById('success-action-btn');
+                        if (redirectPage === 'sell.html') {
+                            successActionBtn.textContent = 'Proceed to Sell Item';
+                            successActionBtn.onclick = () => { window.location.href = 'sell.html'; };
+                        } else {
+                            successActionBtn.textContent = 'Go to Home';
+                            successActionBtn.onclick = () => { window.location.href = 'index.html'; };
+                        }
+
+                        // UI Transition
+                        document.getElementById('login-form-box').style.display = 'none';
+                        document.getElementById('login-success').classList.add('active');
+                        document.getElementById('welcome-msg').innerText = `Verified as ${email}`;
+                    }, 1200);
+                }
             });
         </script>
 

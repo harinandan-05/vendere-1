@@ -51,31 +51,30 @@
                     <p class="text-sm text-neutral-500 mb-4 uppercase tracking-widest">Marketplace</p>
                     <h1 class="text-6xl font-medium tracking-tight">Browse Listings</h1>
                 </div>
-                <div class="flex gap-3 overflow-x-auto pb-2">
-                    <button class="filter-btn active px-6 py-2 border rounded-full text-sm whitespace-nowrap">All
-                        Items</button>
-                    <button
-                        class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap">Electronics</button>
-                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap">Books</button>
-                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap">Vehicles</button>
-                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap">Hostel</button>
+                <div class="flex gap-3 overflow-x-auto pb-2" id="filterContainer">
+                    <button class="filter-btn active px-6 py-2 border rounded-full text-sm whitespace-nowrap" data-category="All">All Items</button>
+                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap" data-category="Electronics">Electronics</button>
+                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap" data-category="Books">Books</button>
+                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap" data-category="Vehicles">Vehicles</button>
+                    <button class="filter-btn px-6 py-2 border rounded-full text-sm whitespace-nowrap" data-category="Hostel Essentials">Hostel Essentials</button>
                 </div>
             </div>
 
             <!-- SEARCH BAR -->
             <div class="mb-12">
-                <input type="text" placeholder="Search for products, books, or students..."
+                <input type="text" id="searchInput" placeholder="Search for products, books, or students..."
                     class="w-full p-6 text-xl bg-white border rounded-[30px] focus:outline-none focus:ring-2 focus:ring-neutral-200 transition-all">
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="listings-container">
                 <!-- PRODUCT CARDS (Simulated) -->
-                <div class="product-card bg-white border rounded-[36px] p-6">
-                    <div class="image-box h-64 bg-neutral-100 mb-6">
+                <div class="product-card bg-white border rounded-[36px] p-6" data-category="Electronics">
+                    <div class="image-box h-64 bg-neutral-100 mb-6 rounded-2xl overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1517336712468-45053160a08d?auto=format&fit=crop&w=800"
                             class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-xl font-medium">iPad Pro 11-inch</h3>
+                    <span class="text-xs uppercase font-semibold tracking-wider text-neutral-400">Electronics</span>
+                    <h3 class="text-xl font-medium mt-2">iPad Pro 11-inch</h3>
                     <p class="text-neutral-500 text-sm mt-2">M1 Chip, 256GB - Barely used</p>
                     <div class="flex justify-between items-center mt-6">
                         <span class="text-2xl font-semibold">₹42,000</span>
@@ -83,12 +82,13 @@
                     </div>
                 </div>
 
-                <div class="product-card bg-white border rounded-[36px] p-6">
-                    <div class="image-box h-64 bg-neutral-100 mb-6">
+                <div class="product-card bg-white border rounded-[36px] p-6" data-category="Books">
+                    <div class="image-box h-64 bg-neutral-100 mb-6 rounded-2xl overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800"
                             class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-xl font-medium">Calculus II Textbook</h3>
+                    <span class="text-xs uppercase font-semibold tracking-wider text-neutral-400">Books</span>
+                    <h3 class="text-xl font-medium mt-2">Calculus II Textbook</h3>
                     <p class="text-neutral-500 text-sm mt-2">Stewart, 9th Edition - Good condition</p>
                     <div class="flex justify-between items-center mt-6">
                         <span class="text-2xl font-semibold">₹850</span>
@@ -96,12 +96,13 @@
                     </div>
                 </div>
 
-                <div class="product-card bg-white border rounded-[36px] p-6">
-                    <div class="image-box h-64 bg-neutral-100 mb-6">
+                <div class="product-card bg-white border rounded-[36px] p-6" data-category="Vehicles">
+                    <div class="image-box h-64 bg-neutral-100 mb-6 rounded-2xl overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800"
                             class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-xl font-medium">Mountain Bike</h3>
+                    <span class="text-xs uppercase font-semibold tracking-wider text-neutral-400">Vehicles</span>
+                    <h3 class="text-xl font-medium mt-2">Mountain Bike</h3>
                     <p class="text-neutral-500 text-sm mt-2">Hero Sprint, 21-speed gear</p>
                     <div class="flex justify-between items-center mt-6">
                         <span class="text-2xl font-semibold">₹6,200</span>
@@ -109,12 +110,13 @@
                     </div>
                 </div>
 
-                <div class="product-card bg-white border rounded-[36px] p-6">
-                    <div class="image-box h-64 bg-neutral-100 mb-6">
+                <div class="product-card bg-white border rounded-[36px] p-6" data-category="Electronics">
+                    <div class="image-box h-64 bg-neutral-100 mb-6 rounded-2xl overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&w=800"
                             class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-xl font-medium">Sony WH-1000XM4</h3>
+                    <span class="text-xs uppercase font-semibold tracking-wider text-neutral-400">Electronics</span>
+                    <h3 class="text-xl font-medium mt-2">Sony WH-1000XM4</h3>
                     <p class="text-neutral-500 text-sm mt-2">Noise Cancelling Wireless - 1yr Old</p>
                     <div class="flex justify-between items-center mt-6">
                         <span class="text-2xl font-semibold">₹14,500</span>
@@ -145,6 +147,8 @@
         </div>
     </footer>
 
+    <script src="assets/js/api-hub.js"></script>
+    <script src="assets/js/browse.js"></script>
 </body>
 
 </html>
