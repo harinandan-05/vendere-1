@@ -1,7 +1,3 @@
-/**
- * Vendere - Sell Form Logic
- * Manages live-preview rendering and LocalStorage form submission.
- */
 
 document.addEventListener('DOMContentLoaded', () => {
     // Check if user is logged in
